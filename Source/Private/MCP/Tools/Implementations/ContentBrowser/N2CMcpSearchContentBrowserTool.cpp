@@ -13,7 +13,10 @@
 #include "Engine/SkeletalMesh.h"
 #include "Sound/SoundBase.h"
 #include "Animation/AnimSequence.h"
+#include "Misc/EngineVersionComparison.h"
+#if UE_VERSION_OLDER_THAN(5, 9, 0)
 #include "Particles/ParticleSystem.h"
+#endif
 #include "Engine/DataAsset.h"
 #include "Engine/DataTable.h"
 #include "Interfaces/IPluginManager.h"
@@ -45,7 +48,9 @@ namespace N2CSearchContentBrowser
 		{ TEXT("SkeletalMesh"), [] { return USkeletalMesh::StaticClass(); } },
 		{ TEXT("Sound"), [] { return USoundBase::StaticClass(); } },
 		{ TEXT("Animation"), [] { return UAnimSequence::StaticClass(); } },
+#if UE_VERSION_OLDER_THAN(5, 9, 0)
 		{ TEXT("ParticleSystem"), [] { return UParticleSystem::StaticClass(); } },
+#endif
 		{ TEXT("DataAsset"), [] { return UDataAsset::StaticClass(); } },
 		{ TEXT("DataTable"), [] { return UDataTable::StaticClass(); } },
 	};
